@@ -59,6 +59,10 @@ section { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--lin
 .scenes button[aria-pressed=true] { color: #fff; background: var(--blood); border-color: var(--blood); }
 .caption { color: var(--ash); font-size: .95rem; text-align: center; margin: .9rem auto 0; min-height: 3.2em; }
 
+.film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.film p { color: var(--ash); }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1390; background: #000; border: 1px solid var(--line); border-radius: 8px; }
+
 .need { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2.5rem; }
 .need p, .steps p { color: var(--ash); margin: .4rem 0 0; }
 
@@ -86,7 +90,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem 4rem; color: v
 footer p { max-width: 75ch; }
 
 @media (max-width: 56rem) {
-  .hero, .install { grid-template-columns: minmax(0, 1fr); }
+  .hero, .install, .film { grid-template-columns: minmax(0, 1fr); }
   .console { width: 100%; max-width: 27.125rem; margin-inline: auto; }
   .qr { position: static; }
   td { min-width: 7rem; }
@@ -125,6 +129,18 @@ footer p { max-width: 75ch; }
 </header>
 
 <main>
+<section id="video"><div class="wrap film">
+  <div>
+    <h2>See both screens at work</h2>
+    <p>A minute and a half of the game on its two screens: weapons, a computer with its keyboard, the inventory, the character sheet, the quest log, the menus, Santa Monica at night and a conversation.</p>
+    <p>Captured in the Azahar emulator while the port was being made. It has sound.</p>
+  </div>
+  <video controls playsinline preload="none" width="1080" height="1390" poster="images/teaser.jpg" aria-label="Teaser: the game on the New Nintendo 3DS's two screens">
+    <source src="images/teaser.mp4" type="video/mp4">
+    <a href="images/teaser.mp4">Download the video</a>
+  </video>
+</div></section>
+
 <section><div class="wrap">
   <h2>What you need</h2>
   <div class="need">
