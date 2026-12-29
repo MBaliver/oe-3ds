@@ -7,7 +7,7 @@
 source, with the interface remade for two screens: the world is on the upper screen, and the touch screen holds
 health, blood, Disciplines, weapons and quick slots.
 
-**Alpha 1, build 61.** Nobody has played the game through on it yet: keep a copy of your saved games.
+**Alpha 1, build 62.** Nobody has played the game through on it yet: keep a copy of your saved games.
 
 > This repository contains no game data. You need your own copy of Vampire: The Masquerade - Bloodlines for PC.
 
@@ -197,7 +197,7 @@ the PC game. Please attach:
 - Vampire: The Masquerade - Bloodlines was developed by Troika Games and published by Activision. Vampire: The
   Masquerade is a trademark of Paradox Interactive AB. This is an unofficial, non-commercial fan project, not
   affiliated with or endorsed by any of them, by Valve or by Nintendo. The game's files are not distributed here:
-  you must supply your own copy.
+  you must supply your own copy. The `.cia`'s banner plays three seconds of the game's menu music, by Rik Schaffer.
 
 ## Building from source
 
@@ -226,7 +226,8 @@ With a checkout of Open Elysium that has the 3DS platform, on Linux:
 
 ### The banner
 
-The HOME Menu's 3D banner and its jingle were made for this port and are in [assets/banner](assets/banner). They are
+The HOME Menu's 3D banner was made for this port and is in [assets/banner](assets/banner), with a jingle of its own. The
+released `.cia` plays three seconds of the game's menu music in the jingle's place; that is not in this repository. Both are
 drawn and sounded by a script, which needs Python with Pillow and gltflib, the font P052 Bold (its path is at the
 script's top), [pycgfx](https://github.com/skyfloogle/pycgfx) and [bannertool](https://github.com/Steveice10/bannertool):
 

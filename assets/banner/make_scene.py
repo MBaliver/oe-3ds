@@ -365,9 +365,9 @@ def sprite_plane(name, im, cx, cy, z, height, alpha_mode="MASK", max_h=256):
     return g.node(name, m)
 
 
-sprite_plane("moon", moon_art(), 0.0, CAM_Y + 1.6, -2.4, 14.4)
-ankh = sprite_plane("ankh", ankh_art(), 0.0, CAM_Y + 1.7, 0.4, 14.6)
-sprite_plane("name", name_art(), 0.0, CAM_Y - 6.6, 3.2, 4.5)
+sprite_plane("moon", moon_art(), 0.0, CAM_Y + 2.0, -2.4, 12.6)
+ankh = sprite_plane("ankh", ankh_art(), 0.0, CAM_Y + 2.2, 0.4, 12.6)
+sprite_plane("name", name_art(), 0.0, CAM_Y - 4.7, 3.2, 3.7)
 FRAMES = 24     # four seconds
 g.anim_translation("COMMON", ankh, [4.0 * i / FRAMES for i in range(FRAMES + 1)],
                    [(0.0, 0.32 * math.sin(2 * math.pi * i / FRAMES), 0.0) for i in range(FRAMES + 1)])
@@ -399,12 +399,22 @@ def jingle(path, rate=32000, seconds=3.0):
 jingle(WAV)
 
 
+def shown(x, y):
+    """Whether the HOME Menu shows that point of the upper screen: it cuts a banner outside of an ellipse (measured on a
+    New 2DS XL: 211 x 113 pixels around the middle; a margin is kept)."""
+    return (x / 200) ** 2 + (y / 106) ** 2 < 1
+
 def write_preview(path, color):
     W, H = 400, 240
     pv = Image.new("RGBA", (W, H), color)
     for z, im, x0, y0, w, h in sorted(previews, key=lambda p: p[0]):
         s = H / (half_h(z) * 2)
-        pv.alpha_composite(im.resize((round(w * s), round(h * s)), Image.LANCZOS), (round(W / 2 + x0 * s), round(H / 2 - (y0 - CAM_Y) * s)))
+        at = round(W / 2 + x0 * s), round(H / 2 - (y0 - CAM_Y) * s)
+        im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
+        cut = [(x, y) for y in range(im.height) for x in range(im.width)
+               if im.getpixel((x, y))[3] > 8 and not shown(at[0] + x - W / 2, at[1] + y - H / 2)]
+        assert not cut, f"the HOME Menu would cut {len(cut)} pixels of a layer, such as {cut[0]}"
+        pv.alpha_composite(im, at)
     pv.save(path)
 
 for path, color in zip(sys.argv[3:5], ((24, 28, 44, 255), (236, 238, 242, 255))):
