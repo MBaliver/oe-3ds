@@ -1,0 +1,17 @@
+# Build output
+build/
+__pycache__/
+*.cia
+*.cci
+*.elf
+*.zip
+
+# Made from the game's files by tools/prepare_sd.py (never commit game data)
+sd/
+*.work/
+*.vpk
+*.ani
+*.bsp
+
+# Open Elysium, whose source is not public
+external/

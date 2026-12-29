@@ -1,0 +1,9 @@
+// What the New 3DS runs at every start, in place of the game's cfg/valve.rc: the console's settings come before the
+// buttons and the player's autoexec.cfg, and the command line (sdmc:/open-elysium/args.txt) after them all.
+// n3ds_first runs first.cfg, a new card's settings, once.
+exec language.cfg
+exec n3ds.cfg
+exec joystick.cfg
+n3ds_first
+exec autoexec.cfg
+stuffcmds

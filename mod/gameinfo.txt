@@ -1,0 +1,14 @@
+"GameInfo"
+{
+	Game	"Open Elysium 3DS"
+	Hint	"The New 3DS's settings and controls."
+	FileSystem
+	{
+		SearchPaths
+		{
+			Game	"|gameinfo_path|."
+			Game	"Vampire"
+			Default_Write_Path	"Vampire"
+		}
+	}
+}
