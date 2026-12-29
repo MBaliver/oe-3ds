@@ -376,7 +376,7 @@ g.save(OUT)
 
 # ---------------------------------------------------------------- the jingle: a low bell twice over a fifth that swells
 
-def jingle(path, rate=32000, seconds=3.0):
+def jingle(path, rate=32000, seconds=2.9):    # stereo and under 3 s: a mono one of 3 s stayed silent on a console
     n = int(rate * seconds)
     out = []
     bells = ((0.05, 146.83, 1.0), (0.05, 293.66, 0.35), (1.0, 110.0, 0.9), (1.0, 220.0, 0.3))
@@ -393,8 +393,8 @@ def jingle(path, rate=32000, seconds=3.0):
         out.append(s * min(1, (seconds - t) / 0.6))
     top = max(abs(v) for v in out)
     with wave.open(path, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
-        w.writeframes(struct.pack(f"<{n}h", *(int(v / top * 24000) for v in out)))
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(rate)
+        w.writeframes(struct.pack(f"<{2 * n}h", *(int(v / top * 24000) for v in out for side in "LR")))
 
 jingle(WAV)
 
