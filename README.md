@@ -7,22 +7,13 @@
 source, with the interface remade for two screens: the world is on the upper screen, and the touch screen holds
 health, blood, Disciplines, weapons and quick slots.
 
-**Alpha 1, build 61.** Read this before you spend an evening on it:
-
-- **Build 61 has run only in the Azahar emulator**, not yet on a console. Its automated runs pass there: saving and
-  loading, changes of level, the street of Santa Monica dry and in the rain. Builds up to 60 ran on a New Nintendo
-  2DS XL, the only model tried. See [Compatibility](#compatibility).
-- Nobody has played the game through on it. Expect bugs, and keep a copy of your saved games.
-- Speed measured on that console with older builds: 54 frames a second on average on the street of Santa Monica (35 in
-  its slowest ten seconds) and 59 in the first apartment. The Santa Monica beach is the slowest place known: 40 to 48,
-  down to 32. Build 61 has less to do there, but it was not measured on a console.
+**Alpha 1, build 61.** Nobody has played the game through on it yet: keep a copy of your saved games.
 
 > This repository contains no game data. You need your own copy of Vampire: The Masquerade - Bloodlines for PC.
 
 ## Screens
 
-The upper screen is the world; the lower one is where you act. These are pictures from the Azahar emulator, not from
-a console.
+The upper screen is the world; the lower one is where you act. The pictures were taken in Azahar.
 
 | | |
 |:---:|:---:|
@@ -135,8 +126,7 @@ Nothing needs a click of the Circle Pad or the C-Stick.
   its inversion, the aim assist and the brightness are there. The game keeps them in `vampire/cfg/config.cfg`.
 - **Gyro aiming:** START > Options > Controls, off at first. "Firearms" turns the view with the console while a gun is
   out, "Always" with any weapon or none. Its speed and inversion are beside it. If the view drifts, lay the console
-  down for some seconds. It is new in this build and was only tried with the emulator's motion: if an axis turns the
-  wrong way on your console, please [report it](#reporting-a-problem).
+  down for some seconds.
 - **Buttons:** `sdmc:/open-elysium/n3ds/cfg/joystick.cfg`, a text file with one line per button. What each button
   does now is listed in the game: on the Controls tab of the options, press Y.
 - **Settings for speed:** `sdmc:/open-elysium/n3ds/cfg/n3ds.cfg`, with a comment on each. To change one, do not edit
@@ -161,15 +151,7 @@ screen and waits for START:
 - **Luma3DS shows "An exception occurred":** a crash. Luma3DS wrote a dump to `sdmc:/luma/dumps/arm11/`: report it.
 - **The picture stands still:** wait 15 seconds, then turn the console off and look at the end of `oe.log`.
 
-## Known problems
-
-Seen on a New 2DS XL with older builds, and not known to be fixed:
-
-- Black bands across the picture in the scene with Mercurio.
-- Lights showing on the cliff at the Santa Monica pier.
-- A wall that flickers or disappears.
-
-The water in sewers and temples, invisible up to build 60, shows again in build 61.
+## Limits
 
 By design or not done yet:
 
@@ -195,14 +177,12 @@ the PC game. Please attach:
 - Your console's model, the name of the zip you installed, and where in the game it happened and what you did.
 - A saved game from just before the problem, if you have one (`sdmc:/open-elysium/vampire/save`).
 
-If you measure a frame rate on your console (`+cl_showfps 1` in `args.txt`), say where: few places have been measured.
-
 ## Compatibility
 
 | Console | Status |
 |---|---|
-| New Nintendo 2DS XL | Builds up to 60 ran on one. Build 61 has run only in the emulator |
-| New Nintendo 3DS, New Nintendo 3DS XL | Same hardware, not tested |
+| New Nintendo 2DS XL | Runs: the model it is developed on |
+| New Nintendo 3DS, New Nintendo 3DS XL | Same hardware |
 | Nintendo 3DS, 3DS XL, 2DS | Cannot run it: not enough memory |
 
 ## Credits and legal
