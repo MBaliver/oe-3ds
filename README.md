@@ -1,6 +1,6 @@
 # oe-3ds
 
-<p align="center"><img src="images/banner.png" width="400" alt="Open Elysium: an ankh before a red moon over a city's skyline"></p>
+<p align="center"><img src="docs/images/banner.png" width="400" alt="Open Elysium: an ankh before a red moon over a city's skyline"></p>
 
 **Vampire: The Masquerade - Bloodlines on the New Nintendo 3DS.** A native port built on
 [Open Elysium](https://github.com/OpenElysium/open-elysium-issues), the project that rebuilds the game's engine from
@@ -17,13 +17,13 @@ The upper screen is the world; the lower one is where you act. The pictures were
 
 | | |
 |:---:|:---:|
-| <img src="images/01-title.png" width="400" alt="Title menu on both screens"> | <img src="images/02-street.png" width="400" alt="A street in Santa Monica, health, blood and quick slots below"> |
+| <img src="docs/images/01-title.png" width="400" alt="Title menu on both screens"> | <img src="docs/images/02-street.png" width="400" alt="A street in Santa Monica, health, blood and quick slots below"> |
 | **Title** | **Playing**: health, blood, weapon, quick slots and the menus on the touch screen |
-| <img src="images/03-dialogue.png" width="400" alt="A dialogue with the answers on the lower screen"> | <img src="images/04-discipline-wheel.png" width="400" alt="The wheel of Disciplines"> |
+| <img src="docs/images/03-dialogue.png" width="400" alt="A dialogue with the answers on the lower screen"> | <img src="docs/images/04-discipline-wheel.png" width="400" alt="The wheel of Disciplines"> |
 | **Dialogue**: touch your answer | **Disciplines**: hold L and point with the C-Stick |
-| <img src="images/05-character-sheet.png" width="400" alt="Character creation"> | <img src="images/06-load-game.png" width="400" alt="The list of saved games"> |
+| <img src="docs/images/05-character-sheet.png" width="400" alt="Character creation"> | <img src="docs/images/06-load-game.png" width="400" alt="The list of saved games"> |
 | **Character sheet**: what a stat does above, the stats below | **Load game** |
-| <img src="images/08-television.png" width="400" alt="The news on a television"> | <img src="images/09-haven.png" width="400" alt="The first apartment"> |
+| <img src="docs/images/08-television.png" width="400" alt="The news on a television"> | <img src="docs/images/09-haven.png" width="400" alt="The first apartment"> |
 | **Television**: live while you watch it | **The first apartment** |
 
 ## What you need
@@ -72,7 +72,7 @@ The QR code alone is not enough: the program needs the folder you make from your
    from there, or open FBI > *Remote Install* > *Scan QR Code* and scan this code (the console downloads the latest
    release over Wi-Fi):
 
-   <img src="images/qr-cia.png" width="180" alt="QR code for FBI: the latest open-elysium.cia">
+   <img src="docs/images/qr-cia.png" width="180" alt="QR code for FBI: the latest open-elysium.cia">
 6. Start **Open Elysium** from the HOME Menu. The first start takes longer than
    the ones after it.
 

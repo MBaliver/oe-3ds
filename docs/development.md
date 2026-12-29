@@ -8,6 +8,7 @@ the game is here, and no code of Open Elysium, whose source is not public: a bui
 ```
 oe-3ds/
 ├─ external/open-elysium/   # not here: where the build looks for Open Elysium, unless OPEN_ELYSIUM says otherwise
+├─ docs/                    # this file, and the project's web page (index.html, images/)
 ├─ assets/banner/           # the HOME Menu's banner and jingle, and the scripts that make them
 ├─ src/
 │  ├─ cl_dll/               # the 2D screens of the two displays, touch and buttons: compiled into the client

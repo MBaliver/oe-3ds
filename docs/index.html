@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Elysium 3DS: Bloodlines on the New Nintendo 3DS</title>
+<meta name="description" content="Vampire: The Masquerade - Bloodlines running natively on the New Nintendo 3DS, with its interface remade for two screens. Alpha 1.">
+<link rel="canonical" href="https://mbaliver.github.io/oe-3ds/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="oe-3ds">
+<meta property="og:title" content="Open Elysium 3DS">
+<meta property="og:description" content="Vampire: The Masquerade - Bloodlines running natively on the New Nintendo 3DS.">
+<meta property="og:image" content="https://mbaliver.github.io/oe-3ds/images/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Elysium: an ankh before a red moon over a city's skyline">
+<meta property="og:url" content="https://mbaliver.github.io/oe-3ds/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#100b0e">
+<link rel="icon" href="images/icon.png">
+<style>
+:root {
+  color-scheme: dark;
+  --night: #100b0e; --wall: #1b1317; --line: #3a272d;
+  --bone: #efe4d0; --ash: #b9a99f; --blood: #b01a16; --lamp: #e8aa54;
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", P052, "URW Palladio L", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--bone); font: 1.0625rem/1.6 var(--sans); }
+a { color: var(--lamp); text-underline-offset: .2em; }
+a:hover { color: var(--bone); }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 1.25rem; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+code { font: .92em ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+section { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--line); }
+
+.hero { display: grid; grid-template-columns: 1fr minmax(0, 27.125rem); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
+.hero h1 img { display: block; width: min(24rem, 100%); height: auto; margin-bottom: 1.75rem; }
+.lead { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.4; }
+.sub { color: var(--ash); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+.button { background: var(--blood); color: #fff; font-weight: 600; text-decoration: none; padding: .8rem 1.4rem; border-radius: 4px; }
+.button:hover { background: #cb2620; color: #fff; }
+
+.console { background: var(--wall); border: 1px solid var(--line); border-radius: 18px; padding: 1rem; }
+.top, .bottom { background-color: #000; background-repeat: no-repeat; image-rendering: pixelated; margin-inline: auto; }
+.top { aspect-ratio: 400 / 240; background-size: 100% 200%; background-position: top; }
+.bottom { width: 80%; aspect-ratio: 320 / 240; background-size: 125% 200%; background-position: 50% 100%; }
+.hinge { height: 1.6rem; }
+.scenes { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1.1rem; }
+.scenes button { font: inherit; font-size: .9rem; color: var(--ash); background: none; border: 1px solid var(--line); border-radius: 4px; padding: .4rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.scenes button:hover { color: var(--bone); border-color: var(--ash); }
+.scenes button[aria-pressed=true] { color: #fff; background: var(--blood); border-color: var(--blood); }
+.caption { color: var(--ash); font-size: .95rem; text-align: center; margin: .9rem auto 0; min-height: 3.2em; }
+
+.need { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2.5rem; }
+.need p, .steps p { color: var(--ash); margin: .4rem 0 0; }
+
+.install { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2.5rem 4rem; align-items: start; }
+.install > * { min-width: 0; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 2rem 3.25rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -.2rem; font: 700 1.9rem/1 var(--serif); color: #e0453c; }
+pre { margin: .9rem 0 0; padding: .9rem 1rem; background: var(--wall); border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; line-height: 1.5; }
+pre code { overflow-wrap: normal; }
+.os { margin: .9rem 0 -.5rem; font-size: .9rem; color: var(--ash); }
+.qr { position: sticky; top: 1.5rem; }
+.qr img { display: block; width: 100%; max-width: 15rem; height: auto; border-radius: 4px; image-rendering: pixelated; }
+.qr p { font-size: .95rem; color: var(--ash); margin-top: .9rem; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--line); }
+thead th { font-size: .9rem; color: var(--ash); font-weight: 600; }
+tbody th { white-space: nowrap; }
+td { color: var(--ash); min-width: 13rem; }
+.limits { padding-left: 1.2rem; max-width: 65ch; color: var(--ash); }
+.limits li { margin-bottom: .6rem; }
+footer { border-top: 1px solid var(--line); padding-block: 2.5rem 4rem; color: var(--ash); font-size: .92rem; }
+footer p { max-width: 75ch; }
+
+@media (max-width: 56rem) {
+  .hero, .install { grid-template-columns: minmax(0, 1fr); }
+  .console { width: 100%; max-width: 27.125rem; margin-inline: auto; }
+  .qr { position: static; }
+  td { min-width: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <div>
+    <h1><img src="images/logo.png" width="1019" height="558" alt="Open Elysium 3DS"></h1>
+    <p class="lead">Vampire: The Masquerade - Bloodlines, running natively on the New Nintendo 3DS.</p>
+    <p class="sub">The world is on the upper screen. Health, blood, Disciplines, weapons and dialogue are under your thumb on the lower one. You bring your own copy of the PC game.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/MBaliver/oe-3ds/releases/latest">Download Alpha 1</a>
+      <a href="#install">How to install</a>
+      <a href="https://github.com/MBaliver/oe-3ds">Source on GitHub</a>
+    </div>
+  </div>
+  <div class="console">
+    <div id="view" role="img" aria-label="A street in Santa Monica above; health, blood and quick slots below">
+      <div class="top" style="background-image:url(images/02-street.png)"></div>
+      <div class="hinge"></div>
+      <div class="bottom" style="background-image:url(images/02-street.png)"></div>
+    </div>
+    <div class="scenes" role="group" aria-label="Choose a scene">
+      <button type="button" aria-pressed="true" data-image="02-street" data-text="Health, blood, weapon, quick slots and menus stay on the touch screen while you play.">Street</button>
+      <button type="button" aria-pressed="false" data-image="03-dialogue" data-text="Touch your answer, or choose it with the D-pad.">Dialogue</button>
+      <button type="button" aria-pressed="false" data-image="04-discipline-wheel" data-text="Hold L and point with the C-Stick to pick a Discipline.">Disciplines</button>
+      <button type="button" aria-pressed="false" data-image="05-character-sheet" data-text="What a stat does is above, the stats are below.">Character</button>
+      <button type="button" aria-pressed="false" data-image="08-television" data-text="Televisions are live while you watch them.">Television</button>
+      <button type="button" aria-pressed="false" data-image="09-haven" data-text="Your first apartment in Santa Monica.">Haven</button>
+    </div>
+    <p class="caption" id="caption" aria-live="polite">Health, blood, weapon, quick slots and menus stay on the touch screen while you play.</p>
+  </div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <h2>What you need</h2>
+  <div class="need">
+    <div><h3>A New model</h3><p>New Nintendo 3DS, New 3DS XL or New 2DS XL, with <a href="https://3ds.hacks.guide/">custom firmware</a> and FBI. The older models do not have enough memory.</p></div>
+    <div><h3>The PC game</h3><p>Your own installed copy of Bloodlines 1.2, such as the Steam edition. The Unofficial Patch is not needed.</p></div>
+    <div><h3>A PC with Python</h3><p>Python 3.10 or later with numpy, and 2.2 GB free, to convert the game's files.</p></div>
+    <div><h3>2 GB on the SD card</h3><p>And the console's own <code>dspfirm.cdc</code>, for sound.</p></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install</h2>
+  <div class="install">
+    <ol class="steps">
+      <li><h3>Download and unpack the zip</h3><p>Get <code>open-elysium-3ds-….zip</code> from the <a href="https://github.com/MBaliver/oe-3ds/releases/latest">latest release</a> and unpack it on your PC.</p></li>
+      <li><h3>Convert your game</h3><p>In a terminal opened in the unpacked folder, give the folder of your installed game. Your game is only read, and it takes a minute or two.</p>
+        <p class="os">Windows</p>
+        <pre tabindex="0"><code>py -m pip install numpy
+py prepare_sd.py "C:\Program Files (x86)\Steam\steamapps\common\Vampire The Masquerade - Bloodlines"</code></pre>
+        <p class="os">Linux and macOS</p>
+        <pre tabindex="0"><code>python3 -m pip install numpy
+python3 prepare_sd.py "$HOME/.local/share/Steam/steamapps/common/Vampire The Masquerade - Bloodlines"</code></pre></li>
+      <li><h3>Copy the folder to the SD card</h3><p>Put <code>sd/open-elysium</code> at the root of the card, so that you have <code>sdmc:/open-elysium/vampire</code> and <code>sdmc:/open-elysium/n3ds</code>.</p></li>
+      <li><h3>Dump the sound firmware, once</h3><p>If <code>sdmc:/3ds/dspfirm.cdc</code> is not there, hold L + D-pad Down + SELECT for Luma3DS's menu, then choose Miscellaneous options, Dump DSP firmware.</p></li>
+      <li><h3>Install the program</h3><p>Scan the QR code with FBI (Remote Install, Scan QR Code), or install <code>open-elysium.cia</code> from the card. Then start Open Elysium from the HOME Menu.</p></li>
+    </ol>
+    <aside class="qr">
+      <img src="images/qr-cia.png" width="360" height="360" alt="QR code for FBI: the latest open-elysium.cia">
+      <p>For step 5. FBI downloads the latest <a href="https://github.com/MBaliver/oe-3ds/releases/latest/download/open-elysium.cia">open-elysium.cia</a>. The program needs the folder from steps 2 and 3.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Controls</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Controls">
+  <table>
+    <thead><tr><th scope="col">Button</th><th scope="col">In the game</th><th scope="col">In a menu</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Circle Pad</th><td>Move</td><td>Move the pointer</td></tr>
+      <tr><th scope="row">C-Stick</th><td>Look</td><td>Scroll</td></tr>
+      <tr><th scope="row">Touch screen</th><td>Drag to look, touch its buttons</td><td>Touch to choose, drag to scroll</td></tr>
+      <tr><th scope="row">Gyro</th><td>Look, always or only with a firearm. Turn it on in Options, Controls</td><td></td></tr>
+      <tr><th scope="row">A / B</th><td>Jump / crouch</td><td>Confirm / back</td></tr>
+      <tr><th scope="row">X / Y</th><td>Use, talk / reload</td><td>+1 / -1 to a stat</td></tr>
+      <tr><th scope="row">L</th><td>Tap to use the Discipline, hold to pick another</td><td>Previous tab</td></tr>
+      <tr><th scope="row">R</th><td>Next Discipline</td><td>Next tab</td></tr>
+      <tr><th scope="row">ZR / ZL</th><td>Attack / block, or a gun's other way to fire</td><td>Next section of the sheet / zoom</td></tr>
+      <tr><th scope="row">D-pad</th><td>Up: feed. Left: melee. Right: ranged. Down: inventory</td><td>Go from one control to the next</td></tr>
+      <tr><th scope="row">SELECT</th><td>Character sheet. Held with the D-pad: quick slots 1 to 4</td><td>Sheet or quest log</td></tr>
+      <tr><th scope="row">START</th><td>Menu</td><td>Back</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What to expect from the alpha</h2>
+  <ul class="limits">
+    <li>Nobody has played the game through on it yet. Keep a copy of your saved games.</li>
+    <li>The picture is plainer than on PC: smaller textures, no bump mapping, no grass, no stereoscopic 3D.</li>
+    <li>The intro movies are not played.</li>
+    <li>Locking the view on a target has no button yet.</li>
+  </ul>
+  <p>Something broke? <a href="https://github.com/MBaliver/oe-3ds/issues">Open an issue</a> with <code>sdmc:/open-elysium/oe.log</code> attached. The <a href="https://github.com/MBaliver/oe-3ds#readme">README</a> has every setting and what to do when the game does not start.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>3DS port by MBaliver, built on <a href="https://github.com/OpenElysium/open-elysium-issues">Open Elysium</a> and the work of its contributors.</p>
+  <p>Vampire: The Masquerade - Bloodlines was developed by Troika Games and published by Activision. Vampire: The Masquerade is a trademark of Paradox Interactive AB. This is an unofficial, non-commercial fan project, not affiliated with or endorsed by any of them, by Valve or by Nintendo. No game files are distributed here.</p>
+</div></footer>
+
+<script>
+const view = document.getElementById('view'), caption = document.getElementById('caption');
+const buttons = document.querySelectorAll('.scenes button');
+buttons.forEach(b => b.addEventListener('click', () => {
+  buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
+  view.querySelectorAll('.top, .bottom').forEach(s => s.style.backgroundImage = `url(images/${b.dataset.image}.png)`);
+  view.setAttribute('aria-label', b.dataset.text);
+  caption.textContent = b.dataset.text;
+}));
+</script>
+</body>
+</html>

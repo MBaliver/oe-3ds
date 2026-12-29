@@ -185,13 +185,14 @@ def ankh_art():
 def name_art():
     W, H = 250, 58
     im = Image.new("RGBA", (W * K, H * K), (0, 0, 0, 0))
-    big, small = ImageFont.truetype(FONT, 41 * K), ImageFont.truetype(FONT, 31 * K)
+    big, small = ImageFont.truetype(FONT, 36 * K), ImageFont.truetype(FONT, 27 * K)
     glyphs, x = [], 0       # the first letter of each word is larger
     for i, c in enumerate("OPEN ELYSIUM"):
         f = big if i in (0, 5) else small
         glyphs.append((c, f, x))
         x += f.getlength(c) * (0.72 if c == " " else 1) + 0.6 * K
     left, base = (W * K - x) / 2, 40 * K
+    assert left > 4 * K     # its outline too
     def write(d, dx, dy, fill, stroke=0):
         for c, f, gx in glyphs:
             d.text((left + gx + dx, base + dy), c, font=f, anchor="ls", fill=fill, stroke_width=stroke, stroke_fill=fill)
